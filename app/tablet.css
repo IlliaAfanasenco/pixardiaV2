@@ -1,0 +1,217 @@
+/* Dedicated flow compositions. Keep phone and cinematic desktop styles intact. */
+@media (min-width: 768px) and (max-width: 1279px) {
+    :root {
+        --site-container-gutter: clamp(32px, 4vw, 48px);
+    }
+
+    /* A stable header keeps scroll-trigger coordinates steady after scrolling. */
+    [data-site-header] > .site-container {
+        min-height: 76px;
+        padding-block: 16px;
+    }
+
+    [data-site-header] a[href] {
+        min-height: 44px;
+        display: inline-flex;
+        align-items: center;
+    }
+
+    [data-story-section] {
+        scroll-margin-top: 92px;
+    }
+
+    [data-cinematic-scene="hero"] {
+        padding-block: 36px 32px;
+        isolation: isolate;
+    }
+
+    .hero-layout {
+        grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+        column-gap: 24px;
+    }
+
+    .hero-title {
+        margin-block: 28px 12px;
+    }
+
+    .hero-title__digital { font-size: clamp(116px, 16vw, 164px); }
+    .hero-title__agency { font-size: clamp(110px, 15vw, 156px); margin-left: 0.22em; }
+
+    .hero-copy {
+        font-size: clamp(18px, 2.1vw, 23px);
+        max-width: 28ch;
+        line-height: 1.15;
+    }
+
+    .hero-cta {
+        gap: 14px;
+        padding-block: 24px;
+    }
+
+    .hero-cta > img { width: 64px; height: 64px; }
+    .hero-cta > span { font-size: clamp(17px, 1.8vw, 22px); }
+
+    .hero-character {
+        position: relative;
+        isolation: isolate;
+        width: 100%;
+        padding-block: 28px 12px;
+    }
+
+    .hero-orbital-field {
+        display: block;
+        position: absolute;
+        z-index: -1;
+        width: 125%;
+        aspect-ratio: 1;
+        left: 50%;
+        top: 48%;
+        translate: -50% -50%;
+        border-radius: 50%;
+        background: radial-gradient(circle, rgb(180 217 103 / 9%), rgb(94 86 231 / 3%) 48%, transparent 70%);
+    }
+
+    .hero-orbital-field svg { width: 100%; height: 100%; stroke: rgb(150 152 156 / 28%); stroke-width: 0.8; }
+    .hero-orbital-field text { fill: #b5b6b8; stroke: none; font-size: 9px; }
+    .hero-orbit__lime { fill: #b4d967; stroke: none; }
+    .hero-orbit__violet { fill: #5e56e7; stroke: none; }
+
+    .hero-wide-decor {
+        display: block;
+        position: absolute;
+        inset: 0;
+        z-index: 0;
+    }
+
+    .hero-editorial-rail { display: none; }
+    .hero-studio-signature {
+        position: absolute;
+        top: 88px;
+        right: var(--site-container-gutter);
+        display: flex;
+        flex-direction: column;
+        align-items: flex-end;
+        gap: 10px;
+        font-size: 8px;
+        letter-spacing: 0.14em;
+        color: #9b9ca1;
+    }
+    .hero-studio-signature > span:first-child { display: none; }
+    .hero-studio-signature__line { width: 40px; height: 1px; background: #c5c6c8; }
+    .hero-studio-signature strong { font-weight: 500; }
+    .hero-studio-signature__coordinate { font-size: 8px; }
+
+    .hero-meta {
+        margin-top: 20px;
+        padding-top: 24px;
+        border-top: 1px solid rgb(197 198 200 / 45%);
+    }
+    .hero-meta p { font-size: 12px; letter-spacing: 0.04em; }
+
+    [data-cinematic-scene="crafting"] {
+        padding-block: 64px;
+        isolation: isolate;
+    }
+
+    [data-cinematic-scene="crafting"] [data-cinematic-layer] { position: relative; z-index: 1; gap: 44px; }
+    .crafting-wide-decor { display: block; position: absolute; inset: 0; z-index: 0; overflow: clip; }
+    .crafting-orbital-field {
+        position: absolute;
+        width: 105%;
+        max-width: 1100px;
+        right: -22%;
+        bottom: -6%;
+        stroke: rgb(197 198 200 / 32%);
+        stroke-width: 0.7;
+    }
+    .crafting-decor__lime { fill: #b4d967; stroke: none; }
+    .crafting-decor__violet { fill: #5e56e7; stroke: none; }
+    .crafting-decor__satellite { fill: #c5c6c8; stroke: none; }
+    .crafting-structural-paths text { fill: #b5b6b8; stroke: none; font-size: 8px; }
+    .crafting-editorial-rail, .crafting-process-notes { display: none; }
+
+    [data-cinematic-scene="neural"] [data-neural-layer] {
+        grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+        gap: 36px 32px;
+        padding-block: 64px;
+        background: radial-gradient(ellipse at 77% 16%, rgb(81 73 218 / 4%), transparent 36%);
+    }
+    [data-cinematic-scene="neural"] [data-neural-header] { align-self: center; }
+    [data-cinematic-scene="neural"] [data-neural-header] h2 { font-size: clamp(64px, 8.5vw, 104px); line-height: 0.9; margin-top: 24px; }
+    [data-neural-kicker] { font-size: 10px; letter-spacing: 0.04em; }
+    [data-cinematic-scene="neural"] [data-neural-core] { width: min(90%, 340px); margin: 12px auto; }
+    [data-cinematic-scene="neural"] .neural-core__orbit {
+        position: absolute;
+        inset: -7%;
+        border: 1px solid rgb(81 73 218 / 16%);
+        border-radius: 50%;
+        pointer-events: none;
+    }
+    [data-cinematic-scene="neural"] .neural-core__orbit--inner { inset: -14%; border-style: dashed; border-color: rgb(81 73 218 / 10%); }
+    [data-cinematic-scene="neural"] .neural-core__orbit::after { content: ""; position: absolute; top: 50%; left: -3px; width: 6px; height: 6px; background: #5e56e7; border-radius: 50%; }
+    [data-cinematic-scene="neural"] [data-neural-nodes] { grid-column: 1 / -1; margin: 8px 0 0; max-width: none; gap: 28px 32px; }
+    [data-cinematic-scene="neural"] [data-neural-node-card] { min-height: 224px; padding: 24px; }
+    [data-cinematic-scene="neural"] [data-neural-node-card] > span:nth-child(2) { font-size: clamp(26px, 3vw, 36px); }
+    [data-cinematic-scene="neural"] [data-neural-node-card] > span:last-child { line-height: 1.4; }
+    [data-cinematic-scene="neural"] [data-neural-nodes]::after {
+        content: "";
+        position: absolute;
+        top: -36px;
+        left: 50%;
+        width: 28%;
+        height: 36px;
+        border-top: 1px solid var(--neural-flow-line);
+        border-right: 1px solid var(--neural-flow-line);
+        pointer-events: none;
+        opacity: var(--tablet-connection-progress, 1);
+    }
+    [data-cinematic-scene="neural"] [data-neural-insight] { max-width: none; margin: 0; }
+    [data-cinematic-scene="neural"] [data-neural-insight-card] { padding: 24px; }
+    [data-cinematic-scene="neural"] [data-neural-stats] { max-width: none; align-self: center; margin: 0; padding: 24px 0 24px 24px; gap: 24px; border-left: 1px solid #dedee1; }
+}
+
+@media (min-width: 1024px) and (max-width: 1279px) {
+    /* Landscape tablets share the desktop's title / character counterbalance. */
+    .hero-layout { grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); column-gap: 24px; }
+    .hero-title { grid-column: 1; grid-row: 2; margin-block: 36px; }
+    .hero-title__digital { font-size: clamp(112px, 11.5vw, 144px); }
+    .hero-title__agency { font-size: clamp(108px, 11vw, 140px); margin-left: 0.16em; }
+    .hero-copy { grid-row: 3; align-self: start; max-width: 30ch; }
+    .hero-character { grid-row: 2 / 5; align-self: center; padding-block: 24px; }
+    .hero-cta { grid-row: 4; }
+    .hero-meta { margin-top: 24px; }
+    .hero-studio-signature { top: 32px; flex-direction: row; align-items: center; }
+    .hero-studio-signature__coordinate { display: none; }
+    [data-cinematic-scene="crafting"] [data-cinematic-layer] { grid-template-columns: minmax(0, 46fr) minmax(0, 54fr); align-items: center; gap: 32px; }
+    .crafting-orbital-field { width: 85%; right: -16%; bottom: -20%; }
+
+    /* A grid-based constellation echoes the desktop scene without pinning it. */
+    [data-cinematic-scene="neural"] [data-neural-layer] {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 0.85fr) minmax(0, 1fr);
+        gap: 32px 28px;
+        align-items: center;
+    }
+    [data-cinematic-scene="neural"] [data-neural-header] { grid-column: 1 / 3; grid-row: 1; }
+    [data-cinematic-scene="neural"] [data-neural-header] h2 { font-size: clamp(76px, 7.8vw, 98px); }
+    [data-cinematic-scene="neural"] [data-neural-core] { grid-column: 2; grid-row: 2; width: 90%; }
+    [data-cinematic-scene="neural"] [data-neural-nodes] { display: contents; }
+    [data-cinematic-scene="neural"] [data-neural-nodes]::before,
+    [data-cinematic-scene="neural"] [data-neural-nodes]::after,
+    [data-cinematic-scene="neural"] [data-neural-node]::before { display: none; }
+    [data-cinematic-scene="neural"] [data-neural-node] { width: 100%; margin: 0; }
+    [data-cinematic-scene="neural"] [data-neural-node="frontend"] { grid-column: 3; grid-row: 1; }
+    [data-cinematic-scene="neural"] [data-neural-node="integration"] { grid-column: 1; grid-row: 2; }
+    [data-cinematic-scene="neural"] [data-neural-node="backend"] { grid-column: 1; grid-row: 3; }
+    [data-cinematic-scene="neural"] [data-neural-node="security"] { grid-column: 3; grid-row: 3; }
+    [data-cinematic-scene="neural"] [data-neural-node-card] { min-height: 224px; padding: 22px; }
+    [data-cinematic-scene="neural"] [data-neural-node-card] > span:first-child { font-size: 13px; }
+    [data-cinematic-scene="neural"] [data-neural-node-card] > span:nth-child(2) { font-size: clamp(26px, 2.7vw, 34px); }
+    [data-cinematic-scene="neural"] [data-neural-node-card] > span:last-child { font-size: 13px; }
+    [data-cinematic-scene="neural"] [data-neural-insight] { grid-column: 3; grid-row: 2; }
+    [data-cinematic-scene="neural"] [data-neural-insight-card] { padding: 22px; }
+    [data-cinematic-scene="neural"] [data-neural-insight-card] h3 { font-size: 14px; }
+    [data-cinematic-scene="neural"] [data-neural-insight-card] p { font-size: 13px; }
+    [data-cinematic-scene="neural"] [data-neural-stats] { grid-column: 2; grid-row: 3; grid-template-columns: 1fr; justify-items: center; text-align: center; border: 0; padding: 0; }
+    [data-cinematic-scene="neural"] [data-neural-network] { display: block; height: 100%; }
+    [data-cinematic-scene="neural"] [data-neural-network] path { fill: none; stroke: rgb(81 73 218 / 25%); stroke-width: 1; vector-effect: non-scaling-stroke; }
+}
